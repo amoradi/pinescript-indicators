@@ -98,6 +98,17 @@ bgcolor(goLong ? color.new(color.green, 90) : goShort ? color.new(color.red, 90)
 // Hold marker
 plotshape(holdSignal, "HOLD", shape.diamond, location.abovebar, color.orange, text="HOLD", textcolor=color.white, size=size.small)
 
+// ==================== SCORE LINE (SEPARATE PANE) ====================
+
+// Score line with color based on signal
+scoreColor = totalScore >= signalThreshold ? color.green : totalScore <= -signalThreshold ? color.red : color.orange
+plot(totalScore, "Total Score", color=scoreColor, linewidth=2, display=display.pane)
+
+// Threshold lines
+hline(signalThreshold, "Long Threshold", color=color.new(color.green, 50), linestyle=hline.style_dashed, display=display.pane)
+hline(-signalThreshold, "Short Threshold", color=color.new(color.red, 50), linestyle=hline.style_dashed, display=display.pane)
+hline(0, "Zero Line", color=color.new(color.gray, 50), linestyle=hline.style_dotted, display=display.pane)
+
 // ==================== INFO TABLE ====================
 
 var table infoTable = table.new(position.top_right, 2, 7, bgcolor=color.new(color.gray, 85))
